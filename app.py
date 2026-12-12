@@ -1,12 +1,18 @@
 """FundWise AI: Streamlit frontend. Run with `streamlit run app.py`."""
-
+import os
 from pathlib import Path
 
 import streamlit as st
 
 import components
 import state
-
+# Make Streamlit Cloud secrets available to the IBM client.
+try:
+    for key in ("WXO_SERVICE_URL", "WXO_API_KEY", "WXO_AGENT_ID"):
+        if key in st.secrets:
+            os.environ[key] = str(st.secrets[key])
+except Exception:
+    pass
 st.set_page_config(page_title="FundWise AI", page_icon=":material/savings:", layout="centered")
 
 
